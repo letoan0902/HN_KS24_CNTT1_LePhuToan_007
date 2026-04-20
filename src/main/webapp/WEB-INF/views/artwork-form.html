@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${editMode} ? 'Cập nhật tác phẩm' : 'Thêm tác phẩm mới'">Artwork Form</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link th:href="@{/css/style.css}" rel="stylesheet">
+</head>
+<body class="bg-white">
+<main class="container py-4">
+    <div class="border rounded-2 p-3 bg-light-subtle text-center fw-semibold mb-4">
+        Header
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-body p-4 p-md-5">
+                    <h2 class="text-center mb-4">Artwork Form</h2>
+
+                    <form th:action="${formAction}"
+                          th:object="${artworkForm}"
+                          method="post"
+                          enctype="multipart/form-data">
+
+                        <input type="hidden" th:field="*{currentArtImage}">
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">ID:</label>
+                            <input type="text"
+                                   class="form-control"
+                                   th:field="*{id}"
+                                   placeholder="Nhập id ..."
+                                   readonly>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="title" class="form-label fw-semibold">Title:</label>
+                            <input id="title"
+                                   type="text"
+                                   th:field="*{title}"
+                                   class="form-control"
+                                   th:classappend="${#fields.hasErrors('title')} ? ' is-invalid' : ''"
+                                   placeholder="Nhập title ...">
+                            <div class="invalid-feedback d-block text-danger"
+                                 th:if="${#fields.hasErrors('title')}"
+                                 th:errors="*{title}">Lỗi title</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="artist" class="form-label fw-semibold">Artist:</label>
+                            <input id="artist"
+                                   type="text"
+                                   th:field="*{artist}"
+                                   class="form-control"
+                                   th:classappend="${#fields.hasErrors('artist')} ? ' is-invalid' : ''"
+                                   placeholder="Nhập artist ...">
+                            <div class="invalid-feedback d-block text-danger"
+                                 th:if="${#fields.hasErrors('artist')}"
+                                 th:errors="*{artist}">Lỗi artist</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="year" class="form-label fw-semibold">Year:</label>
+                            <input id="year"
+                                   type="number"
+                                   min="1000"
+                                   th:field="*{year}"
+                                   class="form-control"
+                                   th:classappend="${#fields.hasErrors('year')} ? ' is-invalid' : ''"
+                                   placeholder="Nhập year ...">
+                            <div class="invalid-feedback d-block text-danger"
+                                 th:if="${#fields.hasErrors('year')}"
+                                 th:errors="*{year}">Lỗi year</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="imageFile" class="form-label fw-semibold">Image:</label>
+                            <input id="imageFile"
+                                   type="file"
+                                   accept=".jpg,.jpeg,.png"
+                                   th:field="*{imageFile}"
+                                   class="form-control"
+                                   th:classappend="${#fields.hasErrors('imageFile')} ? ' is-invalid' : ''">
+                            <div class="invalid-feedback d-block text-danger"
+                                 th:if="${#fields.hasErrors('imageFile')}"
+                                 th:errors="*{imageFile}">Lỗi ảnh</div>
+                        </div>
+
+                        <div class="mb-4" th:if="${editMode or !#strings.isEmpty(artworkForm.currentArtImage)}">
+                            <label class="form-label fw-semibold">Current Image:</label>
+                            <div>
+                                <img class="art-thumb"
+                                     th:src="${#strings.isEmpty(artworkForm.currentArtImage) ? fallbackImage : '/images/' + artworkForm.currentArtImage}"
+                                     alt="Artwork preview">
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2 justify-content-center">
+                            <button type="submit" class="btn btn-primary px-4"
+                                    th:text="${editMode} ? 'Update' : 'Save'">Save</button>
+                            <a class="btn btn-outline-secondary px-4" th:href="@{/}">Back</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="border rounded-2 p-3 bg-light-subtle text-center fw-semibold mt-4">
+        Footer
+    </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

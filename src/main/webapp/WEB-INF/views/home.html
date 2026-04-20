@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artwork Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link th:href="@{/css/style.css}" rel="stylesheet">
+</head>
+<body class="bg-white">
+<main class="container py-4">
+    <div class="border rounded-2 p-3 bg-light-subtle text-center fw-semibold mb-4">
+        Header
+    </div>
+
+    <div th:if="${successMessage != null}" class="alert alert-success" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage != null}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+    <div class="row align-items-center g-3 mb-3">
+        <div class="col-md-8">
+            <form th:action="@{/}" method="get" class="row g-2">
+                <div class="col-sm-8">
+                    <input type="text"
+                           name="keyword"
+                           th:value="${keyword}"
+                           class="form-control"
+                           placeholder="Search ...">
+                </div>
+                <div class="col-sm-4">
+                    <button type="submit" class="btn btn-outline-secondary w-100">Search</button>
+                </div>
+            </form>
+        </div>
+        <div class="col-md-4 text-md-end">
+            <a class="btn btn-outline-primary px-4" th:href="@{/artworks/add}">Add</a>
+        </div>
+    </div>
+
+    <div class="mb-3" th:if="${hasKeyword}">
+        <small class="text-muted" th:text="|Kết quả tìm kiếm cho: ${keyword}|">Kết quả tìm kiếm</small>
+    </div>
+
+    <div th:if="${#lists.isEmpty(artworks)}" class="border rounded-3 p-4 text-center">
+        <p class="mb-2 fw-semibold" th:if="${!hasKeyword}">Hiện chưa có tác phẩm nào trong triển lãm</p>
+        <p class="mb-2 fw-semibold" th:if="${hasKeyword}">Không tìm thấy tác phẩm phù hợp</p>
+        <img th:src="@{/images/default.png}" alt="Artwork placeholder" class="img-fluid empty-thumb mb-3">
+        <div>
+            <a class="btn btn-primary" th:href="@{/artworks/add}">Thêm tác phẩm</a>
+        </div>
+    </div>
+
+    <div class="table-responsive" th:if="${!#lists.isEmpty(artworks)}">
+        <table class="table table-bordered align-middle text-center">
+            <thead class="table-light">
+            <tr>
+                <th>STT</th>
+                <th>Title</th>
+                <th>Artist</th>
+                <th>Year</th>
+                <th>Image</th>
+                <th colspan="2">Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="artwork, stat : ${artworks}">
+                <td th:text="${stat.count}">1</td>
+                <td class="text-start" th:text="${artwork.title}">Thiếu nữ bên hoa huệ</td>
+                <td class="text-start" th:text="${artwork.artist}">Tô Ngọc Vân</td>
+                <td th:text="${artwork.year}">1943</td>
+                <td>
+                    <img class="art-thumb"
+                         th:src="${#strings.isEmpty(artwork.artImage) ? fallbackImage : '/images/' + artwork.artImage}"
+                         th:alt="${artwork.title}">
+                </td>
+                <td>
+                    <a class="btn btn-sm btn-outline-warning" th:href="@{/artworks/edit/{id}(id=${artwork.id})}">Sửa</a>
+                </td>
+                <td>
+                    <form th:action="@{/artworks/delete/{id}(id=${artwork.id})}"
+                          method="post"
+                          onsubmit="return confirm('Bạn có chắc muốn xóa tác phẩm này không?');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Xóa</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="border rounded-2 p-3 bg-light-subtle text-center fw-semibold mt-4">
+        Footer
+    </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
